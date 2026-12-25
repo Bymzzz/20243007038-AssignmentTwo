@@ -26,6 +26,8 @@ public class PlayerActivity extends AppCompatActivity {
     private TextView tv_playerscore;
     private EditText et_playername;
     private RadioGroup rg_avatar;
+    private final Leaderboard leaderboardInstance =
+            Leaderboard.getInstance();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -125,7 +127,7 @@ public class PlayerActivity extends AppCompatActivity {
         return 0;
     }
     private void openLeaderboard(Player player) {
-
+        leaderboardInstance.updateLeaderboard(player);
         String message = getString(
                 R.string.player_result,
                 player.getPlayerName(),
