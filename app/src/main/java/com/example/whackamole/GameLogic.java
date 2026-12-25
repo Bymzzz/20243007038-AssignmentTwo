@@ -26,6 +26,7 @@ public class GameLogic {
     private final Handler moleHandler =
             new Handler(Looper.getMainLooper());
 
+    private int currentScore;
     private boolean isGameRunning;
     private int currentMoleIndex = NO_MOLE;
     private int lastMoleIndex = NO_MOLE;
@@ -40,8 +41,13 @@ public class GameLogic {
         timerTextView = timerText;
 
         for (int i = 0; i < moleViews.size(); i++) {
+
             Mole mole = new Mole(i, moleViews.get(i));
+
             moles.add(mole);
+
+            mole.getImageView().setOnClickListener(
+                    view -> handleHit(mole));
         }
 
         timerTextView.setText(
@@ -49,10 +55,31 @@ public class GameLogic {
                         R.string.game_time,
                         GAME_DURATION / 1000));
 
-        scoreTextView.setText(
-                context.getString(R.string.game_score, 0));
+        updateScoreText();
+    }
+    private void handleHit(Mole mole) {
+
+        if (!isGameRunning
+                || !mole.isVisible()
+                || mole.getIndex() != currentMoleIndex) {
+            return;
+        }
+
+        // Prevent repeated scoring from the same mole.
+        hideMole();
+
+        currentScore++;
+
+        updateScoreText();
     }
 
+    private void updateScoreText() {
+
+        scoreTextView.setText(
+                context.getString(
+                        R.string.game_score,
+                        currentScore));
+    }
     public void startGame() {
         if (isGameRunning) {
             return;
