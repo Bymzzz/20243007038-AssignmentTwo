@@ -7,4 +7,16 @@
     <string name="game_score">Score: %1$d</string>
     <string name="empty_hole">Empty hole</string>
     <string name="visible_mole">Mole</string>
+
+    <string name="enter_name">Enter name</string>
+    <string name="avatar_colour">Avatar Colour</string>
+
+    <string name="avatar_grey">Grey</string>
+    <string name="avatar_blue">Blue</string>
+    <string name="avatar_orange">Orange</string>
+    <string name="avatar_green">Green</string>
+    <string name="avatar_purple">Purple</string>
+    <string name="avatar_pink">Pink</string>
+
+    <string name="submit">Submit</string>
 </resources>

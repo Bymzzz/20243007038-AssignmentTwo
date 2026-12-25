@@ -1,31 +1,167 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:orientation="vertical"
-    android:weightSum="11"
+    android:fillViewport="true"
+    android:clipToPadding="true"
     tools:context=".PlayerActivity">
 
-    <ImageView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:contentDescription="@string/menu_banner"
-        android:scaleType="centerInside"
-        android:src="@drawable/img_wakamole_text" />
+        android:layout_height="wrap_content"
+        android:minHeight="720dp"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:weightSum="11">
 
-    <TextView
-        android:id="@+id/tv_playerscore"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="bottom|center_horizontal"
-        android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
-        android:textColor="@color/game_purple"
-        tools:text="Score: 12" />
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="@string/menu_banner"
+            android:scaleType="centerInside"
+            android:src="@drawable/img_wakamole_text" />
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/tv_playerscore"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="bottom|center_horizontal"
+            android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+            android:textColor="@color/game_purple"
+            tools:text="Score: 12" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_margin="20dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/et_playername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="name"
+                android:hint="@string/enter_name"
+                android:imeOptions="actionDone"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLines="1"
+                android:textColor="@color/black"
+                android:textColorHint="#6B6B6B"
+                android:textSize="18sp"
+                app:backgroundTint="@color/game_purple" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_margin="20dp"
+            android:layout_weight="6"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/avatar_colour"
+                android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+                android:textColor="@color/game_purple" />
+
+            <RadioGroup
+                android:id="@+id/rg_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rb_grey"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/avatar_grey"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/game_purple" />
+
+                <RadioButton
+                    android:id="@+id/rb_blue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/avatar_blue"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/game_purple" />
+
+                <RadioButton
+                    android:id="@+id/rb_orange"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/avatar_orange"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/game_purple" />
+
+                <RadioButton
+                    android:id="@+id/rb_green"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/avatar_green"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/game_purple" />
+
+                <RadioButton
+                    android:id="@+id/rb_purple"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/avatar_purple"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/game_purple" />
+
+                <RadioButton
+                    android:id="@+id/rb_pink"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/avatar_pink"
+                    android:textColor="@color/black"
+                    android:textSize="18sp"
+                    app:buttonTint="@color/game_purple" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2"
+            android:padding="20dp">
+
+            <Button
+                android:id="@+id/btn_submit"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:enabled="false"
+                android:text="@string/submit"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                app:backgroundTint="@color/game_purple"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</ScrollView>
