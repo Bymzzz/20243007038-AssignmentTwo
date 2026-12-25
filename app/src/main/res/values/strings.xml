@@ -19,4 +19,9 @@
     <string name="avatar_pink">Pink</string>
 
     <string name="submit">Submit</string>
+    <string name="name_required">Please enter your name.</string>
+
+    <string name="avatar_required">Please choose an avatar colour.</string>
+
+    <string name="player_result">%1$s scored: %2$d</string>
 </resources>

@@ -152,7 +152,7 @@
                 android:id="@+id/btn_submit"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:enabled="false"
+                android:onClick="onclickSubmit"
                 android:text="@string/submit"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
