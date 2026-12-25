@@ -19,7 +19,7 @@ import java.util.ArrayList;
 
 public class GameActivity extends AppCompatActivity {
 
-    private final ArrayList<Mole> moles = new ArrayList<>(9);
+    private GameLogic gameLogic;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,17 +33,22 @@ public class GameActivity extends AppCompatActivity {
         // Initialise the timer and score
         TextView timerText = findViewById(R.id.tv_timer_text);
         TextView scoreText = findViewById(R.id.tv_score_text);
+        gameLogic = new GameLogic(
+                this,
+                getMoleViews(),
+                scoreText,
+                timerText);
+    }
+    @Override
+    protected void onStart() {
+        super.onStart();
+        gameLogic.startGame();
+    }
 
-        timerText.setText(getString(R.string.game_time, 30));
-        scoreText.setText(getString(R.string.game_score, 0));
-
-        // Create nine mole objects
-        ArrayList<ImageView> moleViews = getMoleViews();
-
-        for (int i = 0; i < moleViews.size(); i++) {
-            moles.add(new Mole(i, moleViews.get(i)));
-        }
-
+    @Override
+    protected void onStop() {
+        gameLogic.stopGame();
+        super.onStop();
     }
 
     /**
