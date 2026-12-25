@@ -211,6 +211,11 @@ public class GameLogic {
                 return;
             }
 
+            if (SystemClock.elapsedRealtime() >= endTimeMs) {
+                finishRound();
+                return;
+            }
+
             hideMole();
 
             // Pick a different hole for each appearance.
