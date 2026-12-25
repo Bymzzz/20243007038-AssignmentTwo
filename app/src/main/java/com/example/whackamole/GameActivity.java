@@ -1,5 +1,5 @@
 package com.example.whackamole;
-
+import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
@@ -20,6 +20,7 @@ import java.util.ArrayList;
 public class GameActivity extends AppCompatActivity {
 
     private GameLogic gameLogic;
+    private boolean resultOpened;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,9 +39,35 @@ public class GameActivity extends AppCompatActivity {
                 getMoleViews(),
                 scoreText,
                 timerText);
+
+        gameLogic.setOnGameFinishedListener(
+                this::openPlayerScreen);
         if (savedInstanceState != null) {
             gameLogic.restoreState(savedInstanceState);
         }
+    }
+    private void openPlayerScreen(int score) {
+
+        if (resultOpened || isFinishing() || isDestroyed()) {
+            return;
+        }
+
+        resultOpened = true;
+
+        // Create an Intent for PlayerActivity
+        Intent result = new Intent(
+                this, PlayerActivity.class);
+
+        // Pass the final score
+        result.putExtra(
+                PlayerActivity.EXTRA_FINAL_SCORE,
+                score);
+
+        // Open the player screen
+        startActivity(result);
+
+        // Remove the completed game from the back stack
+        finish();
     }
     @Override
     protected void onSaveInstanceState(Bundle outState) {

@@ -40,6 +40,17 @@ public class GameLogic {
     private boolean isGameRunning;
     private int currentMoleIndex = NO_MOLE;
     private int lastMoleIndex = NO_MOLE;
+    public interface OnGameFinishedListener {
+        void onGameFinished(int score);
+    }
+
+    private OnGameFinishedListener listener;
+
+    public void setOnGameFinishedListener(
+            OnGameFinishedListener listener) {
+
+        this.listener = listener;
+    }
 
     public GameLogic(Context context,
                      ArrayList<ImageView> moleViews,
@@ -184,6 +195,11 @@ public class GameLogic {
         stopGame();
 
         updateTimerText(0L);
+
+        // Notify GameActivity when the game finishes
+        if (listener != null) {
+            listener.onGameFinished(currentScore);
+        }
     }
 
     private final Runnable moleRunnable = new Runnable() {
