@@ -24,4 +24,7 @@
     <string name="avatar_required">Please choose an avatar colour.</string>
 
     <string name="player_result">%1$s scored: %2$d</string>
+    <string name="leaderboard_name">%1$s scored:</string>
+
+    <string name="leaderboard_empty">No scores yet. Play a game to get started.</string>
 </resources>
