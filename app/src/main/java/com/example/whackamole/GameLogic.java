@@ -8,6 +8,11 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Random;
+import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.os.SystemClock;
+
+import androidx.annotation.NonNull;
 
 /** Controls the nine holes for one game screen. */
 public class GameLogic {
@@ -15,6 +20,11 @@ public class GameLogic {
     private static final long MOLE_DISPLAY_TIME = 1000L;
     private static final long GAME_DURATION = 30000L;
     private static final int NO_MOLE = -1;
+    private CountDownTimer gameTimer;
+    private long endTimeMs;
+    private int timeRemaining;
+    private static final String STATE_SCORE = "round_score";
+    private static final String STATE_END = "round_end";
 
     private final Context context;
     private final TextView scoreTextView;
@@ -57,9 +67,22 @@ public class GameLogic {
 
         updateScoreText();
     }
+
+    public void saveState(@NonNull Bundle state) {
+        state.putInt(STATE_SCORE, currentScore);
+        state.putLong(STATE_END, endTimeMs);
+    }
+
+    public void restoreState(Bundle state) {
+        currentScore = state.getInt(STATE_SCORE, 0);
+        endTimeMs = state.getLong(STATE_END, 0L);
+        updateScoreText();
+    }
+
     private void handleHit(Mole mole) {
 
         if (!isGameRunning
+                || SystemClock.elapsedRealtime() >= endTimeMs
                 || !mole.isVisible()
                 || mole.getIndex() != currentMoleIndex) {
             return;
@@ -81,18 +104,86 @@ public class GameLogic {
                         currentScore));
     }
     public void startGame() {
+
         if (isGameRunning) {
             return;
         }
 
+        if (endTimeMs == 0L) {
+            endTimeMs = SystemClock.elapsedRealtime()
+                    + GAME_DURATION;
+        }
+
         isGameRunning = true;
-        startMoleLoop();
+
+        startTimer();
+
+        if (isGameRunning) {
+            startMoleLoop();
+        }
     }
 
     public void stopGame() {
+
         isGameRunning = false;
+
+        if (gameTimer != null) {
+            gameTimer.cancel();
+            gameTimer = null;
+        }
+
         stopMoleLoop();
+
         hideMole();
+    }
+    private void startTimer() {
+
+        long remaining = endTimeMs
+                - SystemClock.elapsedRealtime();
+
+        if (remaining <= 0) {
+            finishRound();
+            return;
+        }
+
+        updateTimerText(remaining);
+
+        gameTimer = new CountDownTimer(remaining, 1000L) {
+
+            @Override
+            public void onTick(long millisUntilFinished) {
+
+                if (isGameRunning) {
+                    updateTimerText(millisUntilFinished);
+                }
+            }
+
+            @Override
+            public void onFinish() {
+                finishRound();
+            }
+        };
+
+        gameTimer.start();
+    }
+    private void updateTimerText(long millis) {
+
+        timeRemaining = (int) ((millis + 999L) / 1000L);
+
+        timerTextView.setText(
+                context.getString(
+                        R.string.game_time,
+                        timeRemaining));
+    }
+    private void finishRound() {
+
+        if (!isGameRunning) {
+            return;
+        }
+
+        stopGame();
+
+        updateTimerText(0L);
     }
 
     private final Runnable moleRunnable = new Runnable() {

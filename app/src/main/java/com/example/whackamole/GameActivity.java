@@ -38,6 +38,14 @@ public class GameActivity extends AppCompatActivity {
                 getMoleViews(),
                 scoreText,
                 timerText);
+        if (savedInstanceState != null) {
+            gameLogic.restoreState(savedInstanceState);
+        }
+    }
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        gameLogic.saveState(outState);
     }
     @Override
     protected void onStart() {
