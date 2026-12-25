@@ -3,4 +3,8 @@
     <string name="play_game">Play Game</string>
     <string name="leaderboard">Leaderboard</string>
     <string name="menu_banner">Whack-a-Mole</string>
+    <string name="game_time">Time: %1$d</string>
+    <string name="game_score">Score: %1$d</string>
+    <string name="empty_hole">Empty hole</string>
+    <string name="visible_mole">Mole</string>
 </resources>
